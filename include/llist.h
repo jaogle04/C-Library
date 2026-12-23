@@ -37,7 +37,7 @@ typedef struct llist {
  * @brief creates a single LinkList struct representing the
  * sentinel of the list
  * @ret the sentinel node of the list
- * **/
+ **/
 extern LinkList new_llist(void);
 
 /**
@@ -46,7 +46,7 @@ extern LinkList new_llist(void);
  * @parameter node The node being appended to the list
  * @parameter list sentinel node of the list (node returned
  * from the new_llist() call
- * **/
+ **/
 extern void llist_append(LinkList node, LinkList list);
 
 /**
@@ -55,8 +55,21 @@ extern void llist_append(LinkList node, LinkList list);
  * @parameter node The node being prepended to the list
  * @parameter list sentinel node of the list (node returned
  * from the new_llist() call
- * **/
+ **/
 extern void llist_prepend(LinkList node, LinkList list);
+
+/**
+ * @name llist_rm_node
+ * @brief Removes a node from the given list. Note if the
+ * node.val contains allcotated memory, that memory should
+ * be freed before calling this.
+ * @parameter node The node being removed from the list
+ * @parameter list sentinel node of the list (node returned
+ * from the new_llist() call
+ * @ret returns 0 on successful removal and 1 for unsuccessful
+ **/
+extern int llist_rm_node(LinkList node, LinkList list);
+
 
 /**
  * @name llist_empty
@@ -64,7 +77,7 @@ extern void llist_prepend(LinkList node, LinkList list);
  * @parameter list sentinel node of the list (node returned
  * from the new_llist() call
  * @ret returns 1 on non-empty and 0 on empty
- * **/
+ **/
 extern int llist_empty(LinkList list);
 
 /**
@@ -75,7 +88,7 @@ extern int llist_empty(LinkList list);
  * called before calling this).
  * @parameter list sentinel node of the list (node returned
  * from the new_llist() call
- * **/
+ **/
 extern void llist_free(LinkList list);
 
 #define llist_next(ll) ll->flink
