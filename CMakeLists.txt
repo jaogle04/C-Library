@@ -1,7 +1,9 @@
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.10)
 
 # Define project name and specify C as the language
 project(c_lib LANGUAGES C)
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Enforce C11 standard without compiler-specific extensions
 set(CMAKE_C_STANDARD 11)
