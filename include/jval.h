@@ -21,7 +21,6 @@
 
 #pragma once
 
-#include <cstddef>
 #ifndef JVAL_H
 #define JVAL_H
 
@@ -50,12 +49,12 @@ typedef union {
 extern Jval newJvalInt(int i);
 extern Jval newJvalDouble(double d);
 extern Jval newJvalFloat(int f);
-extern Jval newJvalChar(int c);
+extern Jval newJvalChar(char c);
 extern Jval newJvalStr(char* str);
 extern Jval newJvalNstr(char* nstr);
 extern Jval newJvalV(void* v);
 extern Jval newJvalUc(unsigned char uc);
-extern Jval newJvalSh(unsigned short sh);
+extern Jval newJvalSh(short sh);
 extern Jval newJvalUsh(unsigned short ush);
 extern Jval newJvalUi(unsigned int ui);
 
@@ -64,13 +63,13 @@ extern Jval JNULL; // null Jval
 extern int jvalInt(Jval);
 extern float jvalFloat(Jval);
 extern double jvalDouble(Jval);
-extern double jvalChar(Jval);
-extern double jvalStr(Jval);
-extern double jvalNstr(Jval);
-extern double jvalV(Jval);
-extern double jvalUc(Jval);
-extern double jvalSh(Jval);
-extern double jvalUsh(Jval);
-extern double jvalUi(Jval);
+extern char jvalChar(Jval);
+extern char* jvalStr(Jval);
+extern char* jvalNstr(Jval);
+extern void* jvalV(Jval);
+extern unsigned char jvalUc(Jval);
+extern short jvalSh(Jval);
+extern unsigned short jvalUsh(Jval);
+extern unsigned int jvalUi(Jval);
 
 #endif
