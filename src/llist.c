@@ -29,6 +29,21 @@ void llist_prepend(LinkList node, LinkList list) {
     return;
 }
 
+int llist_rm_node(LinkList node, LinkList list) {
+    LinkList ln, prev;
+    prev = list; // setting prev to sentinel node in-case first node in
+                 // list is the one being removed
+    llist_traverse(ln, list) {
+        if (ln != node) {
+            prev = ln;
+            continue;
+        } 
+        prev->flink = node->flink;
+        free(node);
+        break;
+    }
+    return 0;
+}
 
 int llist_empty(LinkList list) {
     if (list->flink == NULL) return 1;
