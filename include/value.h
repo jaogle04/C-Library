@@ -21,8 +21,8 @@
 
 #pragma once
 
-#ifndef value_H
-#define value_H
+#ifndef VALUE_H
+#define VALUE_H
 
 typedef union {
     int i;
