@@ -27,6 +27,7 @@ typedef struct ll_node {
 typedef struct ll_list {
     LlNode head;
     LlNode tail;
+    int size;
 } *LinkList;
 
 /**
@@ -75,7 +76,7 @@ extern int llist_rm_node(LlNode node, LinkList list);
  * from the new_llist() call
  * @ret returns 1 on non-empty and 0 on empty
  **/
-extern int llist_empty(LinkList list);
+extern int llist_size(LinkList list);
 
 /**
  * @name llist_free
