@@ -30,12 +30,6 @@ Value newValueStr(char *str) {
     return jv;
 }
 
-Value newValueNstr(char *nstr) {
-    Value jv;
-    jv.nstr = nstr;
-    return jv;
-}
-
 Value newValueV(void *v) {
     Value jv;
     jv.v = v;
@@ -71,7 +65,6 @@ float valueFloat(Value jv) { return jv.f; }
 double valueDouble(Value jv) { return jv.d; }
 char valueChar(Value jv) { return jv.c; }
 char* valueStr(Value jv) { return jv.str; }
-char* valueNstr(Value jv) { return jv.nstr; }
 void* valueV(Value jv) { return jv.v; }
 unsigned char valueUc(Value jv) { return jv.uc; }
 short valueSh(Value jv) { return jv.sh; }
