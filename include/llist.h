@@ -70,11 +70,10 @@ extern int llist_rm_node(LlNode node, LinkList list);
 
 
 /**
- * @name llist_empty
- * @brief checks if the list is empty or not
- * @parameter list sentinel node of the list (node returned
- * from the new_llist() call
- * @ret returns 1 on non-empty and 0 on empty
+ * @name llist_size
+ * @brief returns the current size of the linked list
+ * @parameter list the struct object representing the linked-list
+ * @ret returns the linked list size (0 if empty)
  **/
 extern int llist_size(LinkList list);
 
