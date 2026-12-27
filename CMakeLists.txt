@@ -6,9 +6,10 @@ project(c_lib LANGUAGES C)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Enforce C11 standard without compiler-specific extensions
+set(CMAKE_C_COMPILER gcc)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
-set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_C_EXTENSIONS ON) # set std=gnu11 -> gives GNU extensions required for MAP_ANONYMOUS
 
 # Create the static library target (produces libmylib.a on Linux/macOS)
 file(GLOB_RECURSE LIB_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.c")
@@ -23,6 +24,4 @@ target_include_directories(clibfdr PUBLIC
 )
 
 # Optional: Enable strict compiler warnings
-if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
-    target_compile_options(clibfdr PRIVATE -Wall -Wextra -Wpedantic)
-endif()
+target_compile_options(clibfdr PRIVATE -Wall -Wextra -Wpedantic)
